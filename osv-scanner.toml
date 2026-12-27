@@ -1,0 +1,14 @@
+# Exceptions for the OSV scan in CI (.github/workflows/ci.yml).
+# Every entry needs a reason and a review date. Nothing is ignored because it
+# is merely inconvenient: only where the vulnerable code path is unreachable
+# from this repository AND no fixed version exists.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-03-01
+reason = """pillow: ImageMath integer divide/modulo can trap on INT32_MIN / -1 \
+(CVE-2026-137940). No fixed release exists yet; every pillow version up to and \
+including 13.0.0 is affected. Unreachable here: the only workloads that use \
+pillow are image_resize and image_captioning, which import Image and ImageOps \
+and never call ImageMath, so no attacker-supplied TIFF reaches a divide or \
+modulo operator. Re-check after the next pillow release."""
